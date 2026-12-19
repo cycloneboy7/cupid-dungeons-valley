@@ -15,7 +15,7 @@ function Player.update(dt,walls,width,height)
   local player = Player.data
 
   local dx = cupid.input.axis("left", "right") * player.speed * dt
-  local dy = cupid.input.axis("up","down") * player.speed * dt
+  local dy = 0
 
   cupid.move(player,dx,dy,walls)
 

@@ -32,7 +32,7 @@ function Gladiator.load()
   local boss = Gladiator.data
 
   boss.x = 900
-  boss.y = 300
+  boss.y = 530
   boss.hp = boss.maxHp
   boss.alive = true
   boss.facing = "left"
@@ -52,58 +52,44 @@ function Gladiator.update(dt, player)
   end
 
   local px = player.x + player.w / 2
-  local py = player.y + player.h / 2
-
   local bx = boss.x + boss.w / 2
-  local by = boss.y + boss.h / 2
 
   local dx = px - bx
-  local dy = py - by
 
   boss.attackCooldown = math.max(0,boss.attackCooldown - dt)
 
-  if boss.isAttacking then
+ if boss.isAttacking then
     boss.attackTimer = boss.attackTimer + dt
 
     boss.animRow = 2
-    boss.frame = math.min(7,math.floor(boss.attackTimer / 0.1))
 
-    if boss.attackTimer >= 0.8 then
-      boss.isAttacking = false
-      boss.attackTimer = 0
-      boss.frame = 0
-      boss.animRow = 0
+    local attackFrame = math.floor(boss.attackTimer / 0.1)
+
+    boss.frame = math.min(5, attackFrame)
+
+    if boss.attackTimer >= 0.6 then
+        boss.isAttacking = false
+        boss.attackTimer = 0
+        boss.animTimer = 0
+        boss.frame = 0
+        boss.animRow = 0
     end
-
     return
-  end
+end
 
   boss.facing = dx < 0 and "left" or "right"
   
-  local verticalTarget = player.y + player.h / 2 - boss.h / 2
-  if math.abs(verticalTarget - boss.y) > 3 then
-    local diffrence = verticalTarget - boss.y    
-    local movement = boss.speed * dt
-
-    boss.y = boss.y + math.max(-movement, math.min(movement,diffrence))
-    
-    boss.animRow = 1
-    boss.animTimer = boss.animTimer + dt
-    boss.frame = math.floor(boss.animTimer * 8) % 8
-
-    return
-  end
-
   local gap = 1
-  local horizontalTarget
+  local targetX
 
   if dx < 0 then
-    horizontalTarget = player.x + player.w + (boss.spriteW - boss.w) / 2 + gap
+    targetX = player.x + player.w + (boss.spriteW - boss.w) / 2 + gap
   else
-    horizontalTarget = player.x - boss.w - (boss.spriteW - boss.w) / 2 - gap
+    targetX = player.x - boss.w - (boss.spriteW - boss.w) / 2 - gap
   end
-  if math.abs(horizontalTarget - boss.x) > 6 then
-    local diffrence = horizontalTarget - boss.x
+
+  local diffrence = targetX - boss.x
+  if math.abs(diffrence) > 6 then
     local movement = boss.speed * dt
     
     boss.x = boss.x + math.max(-movement, math.min(movement, diffrence))
@@ -157,7 +143,6 @@ function Gladiator.draw(image)
   love.graphics.rectangle("fill",boss.x,boss.y-12,boss.w * (boss.hp / boss.maxHp),8)
 
   love.graphics.setColor(1,1,1)
-
 end
 
 return Gladiator
