@@ -79,13 +79,13 @@ end
 
   boss.facing = dx < 0 and "left" or "right"
   
-  local gap = 1
+  local gap = -15
   local targetX
 
   if dx < 0 then
-    targetX = player.x + player.w + (boss.spriteW - boss.w) / 2 + gap
+    targetX = player.x + player.w + 23
   else
-    targetX = player.x - boss.w - (boss.spriteW - boss.w) / 2 - gap
+    targetX = player.x - boss.w - 23
   end
 
   local diffrence = targetX - boss.x
@@ -129,20 +129,27 @@ function Gladiator.draw(image)
     sheet = image.right
   end
 
-  local quad = love.graphics.newQuad(boss.frame * 32, boss.animRow * 32, 32, 32, sheet:getDimensions())
+    local quad = love.graphics.newQuad(boss.frame * 32,boss.animRow * 32,32,32,sheet:getDimensions())
 
-  love.graphics.setColor(1,1,1)
-  local scaleX = boss.spriteW / 32
-  local scaleY = boss.spriteH / 32
-  love.graphics.draw(sheet,quad, boss.x - (boss.spriteW - boss.w) / 2, boss.y - (boss.spriteH - boss.h), 0,scaleX,scaleY)
+    -- Draw large sprite, keeping small hitbox
+    love.graphics.setColor(1, 1, 1)
 
-  love.graphics.setColor(0.15,0.15,0.15)
-  love.graphics.rectangle("fill", boss.x, boss.y - 12, boss.w,8)
+    local scaleX = boss.spriteW / 32
+    local scaleY = boss.spriteH / 32
 
-  love.graphics.setColor(0.9,0.1,0.1)
-  love.graphics.rectangle("fill",boss.x,boss.y-12,boss.w * (boss.hp / boss.maxHp),8)
+    love.graphics.draw(sheet,quad,boss.x - (boss.spriteW - boss.w) / 2,boss.y - (boss.spriteH - boss.h),0,scaleX,scaleY)
 
-  love.graphics.setColor(1,1,1)
+    -- Health bar background
+    love.graphics.setColor(0.15, 0.15, 0.15)
+    love.graphics.rectangle("fill",boss.x,boss.y - 12,boss.w,8)
+
+    -- Health bar
+    love.graphics.setColor(0.9, 0.1, 0.1)
+    love.graphics.rectangle( "fill", boss.x, boss.y - 12, boss.w * (boss.hp / boss.maxHp), 8)
+    love.graphics.setColor(1, 1, 1)
+    
+    
+    
 end
 
 return Gladiator
