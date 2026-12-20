@@ -121,7 +121,7 @@ function Gladiator.draw(image)
     return
   end
 
-  local sheet
+    local sheet
 
   if boss.facing == "left" then
     sheet = image.left
