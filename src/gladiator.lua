@@ -26,93 +26,118 @@ Gladiator.data = {
   isAttacking = false,
   attackTimer = 0,
   attackCooldown = 0,
+
+    isWindingUp = false,
+    windUpTimer = 0,
+    windUpDuration = 0.7
 }
 
 function Gladiator.load()
-  local boss = Gladiator.data
-
-  boss.x = 900
-  boss.y = 530
-  boss.hp = boss.maxHp
-  boss.alive = true
-  boss.facing = "left"
-  boss.animTimer = 0
-  boss.frame = 0
-  boss.animRow = 0
-  boss.isAttacking = false
-  boss.attackTimer = 0
-  boss.attackCooldown = 0
+    local boss = Gladiator.data
+    
+    boss.x = 900
+    boss.y = 530
+    boss.hp = boss.maxHp
+    boss.alive = true
+    boss.facing = "left"
+    boss.animTimer = 0
+    boss.frame = 0
+    boss.animRow = 0
+    boss.isAttacking = false
+    boss.attackTimer = 0
+    boss.attackCooldown = 0
+    boss.isWindingUp = false
+    boss.windUpTimer = 0
 end
+
 
 function Gladiator.update(dt, player)
-  local boss = Gladiator.data
+    local boss = Gladiator.data
 
-  if not boss.alive then
-    return
-  end
+    if not boss.alive then return end
 
-  local px = player.x + player.w / 2
-  local bx = boss.x + boss.w / 2
+    local px = player.x + player.w / 2
+    local bx = boss.x + boss.w / 2
+    local dx = px - bx
 
-  local dx = px - bx
+    boss.attackCooldown = math.max(0, boss.attackCooldown - dt)
+    boss.facing = dx < 0 and "left" or "right"
 
-  boss.attackCooldown = math.max(0,boss.attackCooldown - dt)
+    -- WIND-UP
+    if boss.isWindingUp then
+        boss.windUpTimer = boss.windUpTimer + dt
 
- if boss.isAttacking then
-    boss.attackTimer = boss.attackTimer + dt
-
-    boss.animRow = 2
-
-    local attackFrame = math.floor(boss.attackTimer / 0.1)
-
-    boss.frame = math.min(5, attackFrame)
-
-    if boss.attackTimer >= 0.6 then
-        boss.isAttacking = false
-        boss.attackTimer = 0
-        boss.animTimer = 0
+        boss.animRow = 2
         boss.frame = 0
-        boss.animRow = 0
+        local targetX
+        if dx < 0 then
+            targetX = player.x + player.w + 8
+        else
+            targetX = player.x - boss.w - 8
+        end
+        local difference = targetX - boss.x
+
+        boss.x = boss.x + math.max(-boss.speed * 0.5 * dt, math.min(boss.speed * 0.5 * dt, difference))
+        if boss.windUpTimer >= boss.windUpDuration then
+            boss.isWindingUp = false
+            boss.isAttacking = true
+            boss.attackTimer = 0
+        end
+        return
     end
-    return
-end
 
-  boss.facing = dx < 0 and "left" or "right"
-  
-  local gap = -15
-  local targetX
+    -- ATTACK ANIMATION
+    if boss.isAttacking then
+        boss.attackTimer = boss.attackTimer + dt
 
-  if dx < 0 then
-    targetX = player.x + player.w + 23
-  else
-    targetX = player.x - boss.w - 23
-  end
+        boss.animRow = 2
 
-  local diffrence = targetX - boss.x
-  if math.abs(diffrence) > 6 then
-    local movement = boss.speed * dt
-    
-    boss.x = boss.x + math.max(-movement, math.min(movement, diffrence))
+        local attackFrame = math.floor(boss.attackTimer / 0.1)
+        boss.frame = math.min(5, attackFrame)
 
-    boss.animRow = 1 
-    boss.animTimer = boss.animTimer + dt
-    boss.frame = math.floor(boss.animTimer * 8) % 8
+        if boss.attackTimer >= 0.6 then
+            boss.isAttacking = false
+            boss.attackTimer = 0
+            boss.animTimer = 0
+            boss.frame = 0
+            boss.animRow = 0
+            boss.attackCooldown = 0.5
+        end
+        return
+    end
 
-    return
-  end
+    -- MOVE INTO POSITION
+    local targetX
+    if dx < 0 then
+        targetX = player.x + player.w + 23
+    else
+        targetX = player.x - boss.w - 23
+    end
+    local difference = targetX - boss.x
 
-  if boss.attackCooldown <= 0 then
-    boss.isAttacking = true
-    boss.attackTimer = 0
-    boss.attackCooldown = 1.2
+    if math.abs(difference) > 6 then
+        local movement = boss.speed * dt
 
-    boss.animRow = 2
-    boss.frame = 0
-  else
+        boss.x = boss.x + math.max(-movement,math.min(movement, difference))
+
+        boss.animRow = 1
+        boss.animTimer = boss.animTimer + dt
+        boss.frame = math.floor(boss.animTimer * 8) % 8
+
+        return
+    end
+    -- START WIND-UP
+    if boss.attackCooldown <= 0 then
+        boss.isWindingUp = true
+        boss.windUpTimer = 0
+        boss.animRow = 2
+        boss.frame = 0
+        return
+    end
     boss.animRow = 0
     boss.frame = 0
-  end
 end
+
 
 function Gladiator.draw(image)
   local boss = Gladiator.data
