@@ -69,15 +69,7 @@ function Gladiator.update(dt, player)
 
         boss.animRow = 2
         boss.frame = 0
-        local targetX
-        if dx < 0 then
-            targetX = player.x + player.w + 8
-        else
-            targetX = player.x - boss.w - 8
-        end
-        local difference = targetX - boss.x
-
-        boss.x = boss.x + math.max(-boss.speed * 0.5 * dt, math.min(boss.speed * 0.5 * dt, difference))
+        
         if boss.windUpTimer >= boss.windUpDuration then
             boss.isWindingUp = false
             boss.isAttacking = true
@@ -107,11 +99,12 @@ function Gladiator.update(dt, player)
     end
 
     -- MOVE INTO POSITION
+    local gap = 35
     local targetX
     if dx < 0 then
-        targetX = player.x + player.w + 23
+        targetX = player.x + player.w + gap
     else
-        targetX = player.x - boss.w - 23
+        targetX = player.x - boss.w - gap
     end
     local difference = targetX - boss.x
 

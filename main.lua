@@ -66,6 +66,7 @@ function love.draw()
     Gladiator.draw(images.gladiator)
     --player
     Player.draw(images.player)
+    Player.drawHealth()
     --UI
     love.graphics.setColor(1, 1, 1)
     love.graphics.print("LEVEL " .. currentLevel, 55, 55)
@@ -85,7 +86,19 @@ function love.update(dt)
     Player.data.y = FLOOR_Y - Player.data.h
 
     Combat.update(dt)
+    local wasAttacking = Gladiator.data.isAttacking
     Gladiator.update(dt, Player.data)
+
+    if Gladiator.data.isAttacking and not wasAttacking then
+        local boss = Gladiator.data
+        local player = Player.data
+
+        local distance = math.abs((boss.x + boss.w /2 )- (player.x + player.w / 2 ))
+
+        if distance < 110 then
+            Player.takeDamage(75)
+        end
+    end
     Gladiator.data.x = math.max(ARENA_LEFT, math.min(Gladiator.data.x, ARENA_RIGHT  - Gladiator.data.w))
     Gladiator.data.y = FLOOR_Y - Gladiator.data.h
 end
