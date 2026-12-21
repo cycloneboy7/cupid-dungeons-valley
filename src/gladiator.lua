@@ -131,7 +131,8 @@ function Gladiator.update(dt, player)
     boss.frame = 0
 end
 
-
+function Gladiator.drawHealth()
+end
 function Gladiator.draw(image)
   local boss = Gladiator.data
 
