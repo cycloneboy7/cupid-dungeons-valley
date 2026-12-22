@@ -251,7 +251,7 @@ function love.update(dt)
         local distance = math.abs((boss.x + boss.w /2 )- (player.x + player.w / 2 ))
         
         if distance < 130 then
-            Player.takeDamage(95)
+            Player.takeDamage(25)
             Audio.hammer()
         end
     end
