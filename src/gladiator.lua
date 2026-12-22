@@ -5,13 +5,13 @@ local Gladiator = {}
 Gladiator.data = {
   x = 900,
   y = 300,
-  w = 64,
-  h = 64,
+  w = 85,
+  h = 85,
 
   hp = 100,
   maxHp = 100,
 
-  speed = 90,
+  speed = 60,
   alive = true,
 
   spriteW = 256,

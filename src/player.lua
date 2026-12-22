@@ -3,7 +3,7 @@ local Utils = require("src.utils")
 
 local Player = {}
 
-Player.data = {x=384,y=284,w=64,h=64,speed=200,
+Player.data = {x=384,y=284,w=64,h=64,speed=250,
     hp = 100,
     maxHp = 100,
     alive = true,

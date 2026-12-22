@@ -28,10 +28,10 @@ function Combat.attack(player, gladiator)
   local distance = math.sqrt(dx * dx + dy * dy)
 
   if distance <= 100 then
-    gladiator.hp = math.max(0, gladiator.hp - 50)
+    gladiator.hp = math.max(0, gladiator.hp - 10)
   
 
-    print("Hit!!!!", gladiator.hp)
+    print("Hit!!!!", gladiator.hp - 10)
 
     if gladiator.hp == 0 then
       gladiator.alive = false

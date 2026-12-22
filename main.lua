@@ -3,6 +3,7 @@ local Player = require("src.player")
 local Gladiator = require("src.gladiator")
 local Combat = require("src.combat")
 local Levels = require("src.levels")
+local Audio = require("src.audio")
 
 local images = {}
 local arenaBackground
@@ -98,16 +99,19 @@ local function drawMenu()
     local font = love.graphics.getFont()
     love.graphics.setFont(menuFont)
     love.graphics.setColor(0.85,0.78,0.65)
-    local title = "You vs Gladiator"
-    love.graphics.print(title, (WIDTH - font:getWidth(title)) / 2, 145)
+    local title = "Dungeons Valley"
+    love.graphics.printf(title, 0, 65, WIDTH, "center")
 
     love.graphics.setColor(0.75, 0.38, 0.2)
-    local subtitle = "Can you WIN??"
-    love.graphics.print(subtitle, (WIDTH - font:getWidth(subtitle)) / 2, 190)
+    local subtitle = "Ch 1: A FIGHT FOR SURVIVAL"
+    love.graphics.printf(subtitle,0 ,  100, WIDTH, "center")
 
     love.graphics.setColor(0.6, 0.65, 0.72)
-    love.graphics.print("A FIGHT FOR SURVIVAL",550,250)
+    love.graphics.printf("your sentenced to fight the Gladiator in a judgement battle to earn YOUR freedom",100,145, WIDTH - 200, "center")
 
+    love.graphics.setColor(0.6, 0.65, 0.72)
+    love.graphics.printf("TIP: Dont try to go around him",100,605, WIDTH - 200, "center")
+    
     drawButton("START GAME", menuButtons.start, mx, my)
     local muteText = isMuted and "MUSIC: OFF" or "MUSIC: ON"
     drawButton(muteText, menuButtons.mute, mx, my)
@@ -182,7 +186,7 @@ function love.load()
 
     menuFont = love.graphics.newFont(20)
     loadLevel(1)
-
+    Audio.load()
 end
 
 function love.draw()
@@ -222,12 +226,6 @@ function love.draw()
     Player.drawHealth()
     --UI
     love.graphics.setColor(1, 1, 1)
-    love.graphics.print("LEVEL " .. currentLevel, 55, 55)
-    love.graphics.print(
-        "GLADIATOR HP: " .. Gladiator.data.hp,
-        55,
-        80
-    )
 end
 
 
@@ -246,13 +244,15 @@ function love.update(dt)
     Gladiator.update(dt, Player.data)
 
     if Gladiator.data.isAttacking and not wasAttacking then
+        Audio.hammer()
         local boss = Gladiator.data
         local player = Player.data
 
         local distance = math.abs((boss.x + boss.w /2 )- (player.x + player.w / 2 ))
-
-        if distance < 110 then
-            Player.takeDamage(75)
+        
+        if distance < 130 then
+            Player.takeDamage(95)
+            Audio.hammer()
         end
     end
     Gladiator.data.x = math.max(ARENA_LEFT, math.min(Gladiator.data.x, ARENA_RIGHT  - Gladiator.data.w))
@@ -281,6 +281,7 @@ function love.mousepressed(x, y, button)
             gameState = "playing"
         elseif clicked(menuButtons.mute) then
             isMuted = not isMuted
+            Audio.toggleMusic(isMuted)
         elseif clicked(menuButtons.controls) then
             gameState = "controls"
         end
