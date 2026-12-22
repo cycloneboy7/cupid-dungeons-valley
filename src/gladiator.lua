@@ -11,7 +11,7 @@ Gladiator.data = {
   hp = 100,
   maxHp = 100,
 
-  speed = 60,
+  speed = 50,
   alive = true,
 
   spriteW = 256,

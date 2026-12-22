@@ -1,4 +1,6 @@
 local Combat = {}
+local Audio = require("src.audio")
+
 Combat.cooldown = 0
 Combat.attackDuration = 0.15
 
@@ -27,9 +29,10 @@ function Combat.attack(player, gladiator)
 
   local distance = math.sqrt(dx * dx + dy * dy)
 
-  if distance <= 100 then
-    gladiator.hp = math.max(0, gladiator.hp - 10)
-  
+  if distance <= 130 then
+        Audio.player()
+        gladiator.hp = math.max(0, gladiator.hp - 10)
+        
 
     print("Hit!!!!", gladiator.hp - 10)
 
