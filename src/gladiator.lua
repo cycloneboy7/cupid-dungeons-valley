@@ -132,6 +132,26 @@ function Gladiator.update(dt, player)
 end
 
 function Gladiator.drawHealth()
+    local boss = Gladiator.data
+
+    local x = 940
+    local y = 35
+    local width = 300
+    local height = 22
+
+    local healthPercent = math.max(0, boss.hp / boss.maxHp)
+
+    love.graphics.setColor(0.15, 0.15, 0.15)
+    love.graphics.rectangle("fill", x, y, width, height)
+
+    love.graphics.setColor(0.85, 0.12, 0.10)
+    love.graphics.rectangle("fill", x, y, width * healthPercent, height)
+
+    love.graphics.setColor(1,1,1)
+    love.graphics.rectangle("line", x, y, width, height)
+
+    love.graphics.print("GLADIATOR", x, y - 20)
+    love.graphics.setColor(1,1,1)
 end
 function Gladiator.draw(image)
   local boss = Gladiator.data
@@ -157,16 +177,6 @@ function Gladiator.draw(image)
     local scaleY = boss.spriteH / 32
 
     love.graphics.draw(sheet,quad,boss.x - (boss.spriteW - boss.w) / 2,boss.y - (boss.spriteH - boss.h),0,scaleX,scaleY)
-
-    -- Health bar background
-    love.graphics.setColor(0.15, 0.15, 0.15)
-    love.graphics.rectangle("fill",boss.x,boss.y - 12,boss.w,8)
-
-    -- Health bar
-    love.graphics.setColor(0.9, 0.1, 0.1)
-    love.graphics.rectangle( "fill", boss.x, boss.y - 12, boss.w * (boss.hp / boss.maxHp), 8)
-    love.graphics.setColor(1, 1, 1)
-    
     
     
 end
